@@ -1,36 +1,44 @@
-// scripts/check-entrypoint.js
-const { ethers } = require("hardhat");
+// scripts/test-gasless-frontend.js
+const axios = require('axios');
 
-async function main() {
-  const provider = new ethers.JsonRpcProvider("https://rpc.testnet.soniclabs.com");
+async function testGaslessProfile() {
+  console.log("🧪 Testing Gasless Profile Creation\n");
 
-  // Universal EntryPoint address
-  const universalAddress = "0x5FF137D4b0FDCD49DcA30c7CF57E578a026d2789";
+  const API_URL = "http://localhost:3000/api/profile/create-gasless";
 
-  // Check code
-  const code = await provider.getCode(universalAddress);
-  console.log("Code length:", code.length);
+  const testData = {
+    username: "testuser" + Date.now(),
+    password: "testpassword123",
+    storjUrl: "https://storj.io/user/test",
+    nickname: "Sonic Tester",
+    bio: "Testing gasless profiles on Sonic",
+    profilePictureId: 3
+  };
 
-  if (code.length > 2) {
-    console.log("✅ EntryPoint IS deployed at:", universalAddress);
+  console.log("📤 Sending request to:", API_URL);
+  console.log("📝 Data:", testData);
 
-    // Get some details
-    const entryPoint = new ethers.Contract(
-      universalAddress,
-      ["function getDepositInfo(address) view returns (uint112,uint256,uint256,uint256)"],
-      provider
-    );
+  try {
+    const response = await axios.post(API_URL, testData, {
+      headers: { 'Content-Type': 'application/json' },
+      timeout: 30000
+    });
 
-    // Check if it's working
-    try {
-      const deposit = await entryPoint.getDepositInfo("0x0000000000000000000000000000000000000000");
-      console.log("✅ EntryPoint is functional!");
-    } catch (e) {
-      console.log("⚠️  Address has code but might not be EntryPoint");
+    console.log("\n✅ Response:", JSON.stringify(response.data, null, 2));
+
+    if (response.data.success) {
+      console.log("\n🎉 Success! Gasless profile created!");
+      console.log(`Smart Account: ${response.data.smartAccount}`);
+      console.log(`UserOp Hash: ${response.data.userOpHash}`);
+
+      if (response.data.transactionHash) {
+        console.log(`Transaction: https://testnet.sonicscan.org/tx/${response.data.transactionHash}`);
+      }
     }
-  } else {
-    console.log("❌ EntryPoint NOT deployed at universal address");
+
+  } catch (error) {
+    console.error("\n❌ Error:", error.response?.data || error.message);
   }
 }
 
-main();
+testGaslessProfile();

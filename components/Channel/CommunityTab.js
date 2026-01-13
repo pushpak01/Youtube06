@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Heart, MessageCircle, Share, Coins, Send, Users } from 'lucide-react';
-import { useWallet } from '../../context/WalletContext';
+import { useSonicWallet } from '../../context/SonicWalletContext';
 
 export default function CommunityTab({ posts, channelId }) {
   const [communityPosts, setCommunityPosts] = useState(posts);

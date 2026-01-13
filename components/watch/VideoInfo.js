@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ThumbsUp, ThumbsDown, Share, Download, Bookmark, Flag, Coins, Gift, Users } from 'lucide-react';
-import { useWallet } from '../../context/WalletContext';
+import { useSonicWallet } from '../../context/SonicWalletContext';
 
 export default function VideoInfo({ video }) {
   const [isLiked, setIsLiked] = useState(false);
@@ -8,7 +8,7 @@ export default function VideoInfo({ video }) {
   const [isSubscribed, setIsSubscribed] = useState(video.channel.isSubscribed);
   const [showTipModal, setShowTipModal] = useState(false);
   const [tipAmount, setTipAmount] = useState('');
-  const { isConnected, walletAddress } = useWallet();
+  const { isConnected, walletAddress } = useSonicWallet();
 
   const handleLike = () => {
     if (isDisliked) setIsDisliked(false);

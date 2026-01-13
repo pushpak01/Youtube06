@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Bell, Share, MoreHorizontal, Users, Eye, Coins, Calendar } from 'lucide-react';
-import { useWallet } from '../../context/WalletContext';
+import { useSonicWallet } from '../../context/SonicWalletContext';
 
 export default function ChannelHeader({ channel }) {
   const [isSubscribed, setIsSubscribed] = useState(channel.isSubscribed);

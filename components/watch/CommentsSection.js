@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { MessageCircle, Heart, MoreHorizontal, Send } from 'lucide-react';
-import { useWallet } from '../../context/WalletContext';
+import { useSonicWallet } from '../../context/SonicWalletContext';
 
 // Mock comments data
 const mockComments = [
@@ -49,7 +49,7 @@ export default function CommentsSection({ videoId }) {
   const [comments, setComments] = useState(mockComments);
   const [newComment, setNewComment] = useState('');
   const [sortBy, setSortBy] = useState('top');
-  const { isConnected, walletAddress } = useWallet();
+  const { isConnected, walletAddress } = useSonicWallet();
 
   const handleAddComment = () => {
     if (!newComment.trim()) return;
